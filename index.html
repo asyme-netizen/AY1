@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Emad Younes | Web Designer & Developer</title>
+  <meta name="description" content="Premium bilingual portfolio for Ahmed Emad Younes showcasing web design and development projects." />
+  <meta name="theme-color" content="#0c1222" />
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --bg-soft:#ffffff;
+      --bg-soft-2:#f0f3fb;
+      --text:#0f172a;
+      --muted:#5d6880;
+      --line:rgba(15,23,42,.09);
+      --primary:#2563eb;
+      --primary-2:#7c3aed;
+      --accent:#06b6d4;
+      --shadow:0 18px 60px rgba(15,23,42,.08);
+      --radius:24px;
+      --radius-sm:16px;
+      --hero-bg:
+        radial-gradient(circle at 20% 20%, rgba(37,99,235,.14), transparent 32%),
+        radial-gradient(circle at 80% 15%, rgba(124,58,237,.16), transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(6,182,212,.12), transparent 30%);
+    }
+    body.dark{
+      --bg:#0a1020;
+      --bg-soft:#11192f;
+      --bg-soft-2:#0d152a;
+      --text:#eef2ff;
+      --muted:#9daccc;
+      --line:rgba(255,255,255,.08);
+      --primary:#60a5fa;
+      --primary-2:#a78bfa;
+      --accent:#22d3ee;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition: background .25s ease, color .25s ease;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 32px));margin:auto}
+    .section{padding:92px 0}
+    .section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:28px}
+    .section-title{font-size:clamp(30px,4vw,54px);margin:0;letter-spacing:-.04em}
+    .section-text{max-width:760px;color:var(--muted);line-height:1.9;font-size:17px;margin:0}
+    .card,.soft-card,.project-card,.service-card,.link-card,.contact-card,.dash-shell,.stat,.glass{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+    .btn,.icon-btn,.dash-tab{
+      border:none;cursor:pointer;transition:.22s ease;
+    }
+    .btn:hover,.icon-btn:hover,.dash-tab:hover{transform:translateY(-2px)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:16px;font-weight:800;
+      background:var(--bg-soft);color:var(--text);border:1px solid var(--line);
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;border:none;
+    }
+    .btn.ghost{background:transparent}
+    .btn.small{padding:11px 14px;border-radius:14px;font-size:14px}
+    .icon-btn{
+      width:46px;height:46px;border-radius:16px;
+      display:grid;place-items:center;
+      background:var(--bg-soft);color:var(--text);border:1px solid var(--line);
+    }
+    .muted{color:var(--muted)}
+    .small{font-size:14px}
+    .hidden{display:none !important}
+
+    .topbar{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(16px);
+      background:color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.04em;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      box-shadow:var(--shadow);
+      font-size:15px;
+    }
+    .nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+    .nav-links a{color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--text)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+
+    .hero{
+      background:var(--hero-bg);
+      padding:72px 0 42px;
+      overflow:hidden;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:999px;border:1px solid var(--line);
+      background:var(--bg-soft);color:var(--muted);box-shadow:var(--shadow);font-size:14px
+    }
+    .hero h1{
+      margin:18px 0 18px;
+      font-size:clamp(42px,7vw,84px);
+      line-height:.95;letter-spacing:-.07em
+    }
+    .gradient{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2),var(--accent));
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    }
+    .hero p{
+      margin:0 0 28px;color:var(--muted);line-height:1.9;font-size:18px;max-width:760px
+    }
+    .hero-actions,.stats-grid,.project-tags,.project-links,.social-mini,.quick-actions{
+      display:flex;flex-wrap:wrap;gap:12px
+    }
+    .stats-grid{margin-top:28px}
+    .stat{
+      min-width:170px;padding:22px 22px;border-radius:22px
+    }
+    .stat strong{display:block;font-size:30px;margin-bottom:8px;letter-spacing:-.04em}
+    .preview-card{
+      padding:22px;min-height:510px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden
+    }
+    .orb{
+      position:absolute;inset:auto -40px -40px auto;width:170px;height:170px;border-radius:999px;
+      background:radial-gradient(circle, rgba(124,58,237,.35), transparent 60%);
+      pointer-events:none;
+    }
+    .preview-browser{
+      border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg, rgba(127,127,127,.06), transparent)
+    }
+    .browser-top{
+      padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb, var(--text) 16%, transparent)}
+    .browser-body{padding:20px;display:grid;gap:14px}
+    .browser-block,.browser-mini{
+      border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary-2) 16%, transparent));
+    }
+    .browser-block{height:92px}
+    .browser-mini-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .browser-mini{height:140px}
+
+    .services-grid,.projects-grid,.links-grid,.contact-grid,.about-grid,.dash-grid,.metrics-grid{
+      display:grid;gap:18px
+    }
+    .services-grid{grid-template-columns:repeat(3,1fr)}
+    .service-card,.link-card,.contact-card,.soft-card,.project-card{padding:24px}
+    .service-card h3,.project-card h3,.link-card h3,.contact-card h3{margin:0 0 10px;font-size:23px;letter-spacing:-.03em}
+    .service-card p,.project-card p,.link-card p,.contact-card p{margin:0;color:var(--muted);line-height:1.85}
+    .service-icon{
+      width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary-2) 12%, transparent));
+      border:1px solid var(--line);font-size:28px;margin-bottom:16px
+    }
+
+    .about-grid{grid-template-columns:1fr 1fr}
+    .timeline-item{
+      padding:18px 0;border-bottom:1px solid var(--line)
+    }
+    .timeline-item:last-child{border-bottom:none;padding-bottom:0}
+    .timeline-item strong{display:block;margin-bottom:8px;font-size:18px}
+    .timeline-item p{margin:0;color:var(--muted);line-height:1.85}
+
+    .projects-grid{grid-template-columns:repeat(3,1fr)}
+    .project-card{padding:0;overflow:hidden}
+    .project-image{
+      aspect-ratio:16/10;display:grid;place-items:center;font-size:44px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37,99,235,.25), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(124,58,237,.25), transparent 30%),
+        linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), color-mix(in srgb, var(--primary-2) 12%, transparent));
+      border-bottom:1px solid var(--line)
+    }
+    .project-body{padding:22px}
+    .tag{
+      padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;
+      border:1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
+      background:color-mix(in srgb, var(--primary) 11%, var(--bg-soft));
+      color:var(--primary)
+    }
+
+    .links-grid{grid-template-columns:repeat(4,1fr)}
+    .link-card{display:block}
+    .link-arrow{margin-top:16px;font-weight:800;color:var(--primary)}
+
+    .contact-grid{grid-template-columns:1.05fr .95fr}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .input,.textarea,.select{
+      width:100%;background:transparent;color:var(--text);
+      border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:.2s ease
+    }
+    .textarea{min-height:170px;resize:vertical}
+    .input:focus,.textarea:focus,.select:focus{
+      border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent)
+    }
+
+    .footer{
+      padding:26px 0 46px;border-top:1px solid var(--line)
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center
+    }
+
+    .dash-shell{padding:0;overflow:hidden}
+    .dash-login{padding:24px}
+    .dash-grid{grid-template-columns:260px 1fr;min-height:760px}
+    .dash-sidebar{
+      border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb, var(--bg-soft) 75%, transparent)
+    }
+    .dash-main{padding:22px}
+    .dash-tab{
+      width:100%;text-align:left;padding:14px 16px;border-radius:16px;
+      background:transparent;color:var(--text);font-weight:800;border:1px solid transparent
+    }
+    .dash-tab.active{
+      background:color-mix(in srgb, var(--primary) 14%, var(--bg-soft));
+      border-color:color-mix(in srgb, var(--primary) 20%, var(--line));
+      color:var(--primary)
+    }
+    .dash-panel{display:none}
+    .dash-panel.active{display:block}
+    .dash-header{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px
+    }
+    .dash-box{
+      margin-bottom:16px;padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--bg-soft-2)
+    }
+    .dash-box h4{margin:0 0 14px;font-size:18px}
+    .editor-grid{display:grid;gap:12px}
+    .row-2,.row-3,.row-4{display:grid;gap:12px}
+    .row-2{grid-template-columns:repeat(2,1fr)}
+    .row-3{grid-template-columns:repeat(3,1fr)}
+    .row-4{grid-template-columns:repeat(4,1fr)}
+    .pill-note{
+      padding:10px 12px;border-radius:999px;border:1px solid var(--line);display:inline-flex;gap:8px;align-items:center;background:var(--bg-soft)
+    }
+    .notice{
+      padding:12px 14px;border-radius:14px;background:color-mix(in srgb, var(--primary) 10%, transparent);color:var(--muted);border:1px solid var(--line)
+    }
+
+    [dir="rtl"] .dash-tab, [dir="rtl"] .nav-links, [dir="rtl"] .hero-actions,
+    [dir="rtl"] .project-links, [dir="rtl"] .quick-actions, [dir="rtl"] .nav-actions{direction:rtl}
+
+    @media (max-width:1100px){
+      .hero-grid,.about-grid,.contact-grid,.dash-grid{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .links-grid{grid-template-columns:repeat(2,1fr)}
+      .services-grid{grid-template-columns:1fr}
+      .dash-sidebar{border-right:none;border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:760px){
+      .nav{min-height:auto;padding:12px 0;flex-direction:column;align-items:flex-start}
+      .projects-grid,.links-grid,.field-grid,.row-2,.row-3,.row-4,.footer-grid{grid-template-columns:1fr}
+      .hero{padding-top:42px}
+      .section{padding:72px 0}
+      .preview-card{min-height:auto}
+      .stat{min-width:unset;flex:1 1 100%}
+    }
+  </style>
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <span class="brand-mark">AY</span>
+        <span id="brandName">Ahmed Emad Younes</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#dashboard" data-i18n="navDashboard">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="langToggle" title="Language">🌐</button>
+        <button class="icon-btn" id="themeToggle" title="Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" id="heroEyebrowText">Premium portfolio for web design and development</span>
+          <h1>
+            <span id="heroLine1Text">I design and build</span><br>
+            <span class="gradient" id="heroLine2Text">modern websites</span>
+          </h1>
+          <p id="heroTextText">I'm Ahmed Emad Younes, a web designer and developer creating premium digital experiences with clean design, smooth interactions, and strong visual identity.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary" data-i18n="heroBtn1">View Projects</a>
+            <a href="#contact" class="btn" data-i18n="heroBtn2">Let's Work Together</a>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="orb"></div>
+          <div>
+            <div class="small muted" data-i18n="previewLabel">Featured Preview</div>
+            <h3 style="font-size:32px; margin:10px 0 12px; letter-spacing:-.03em;" data-i18n="previewTitle">Elegant interface, premium details</h3>
+            <p class="muted" style="line-height:1.85; margin:0 0 20px;" data-i18n="previewText">A polished personal brand presence with bilingual content, day and night mode, editable sections, and a built-in admin dashboard.</p>
+          </div>
+
+          <div class="preview-browser">
+            <div class="browser-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="browser-body">
+              <div class="browser-block"></div>
+              <div class="browser-mini-wrap">
+                <div class="browser-mini"></div>
+                <div class="browser-mini"></div>
+              </div>
+              <div class="browser-block" style="height:140px"></div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <span class="pill-note">⚡ <span data-i18n="pillFast">Fast static deployment</span></span>
+            <span class="pill-note">🎛️ <span data-i18n="pillEditable">Editable dashboard</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="servicesTitle">What I do</h2>
+            <p class="section-text" data-i18n="servicesText">I create stylish, responsive, and user-focused websites that blend visual quality with practical performance.</p>
+          </div>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="soft-card" style="padding:26px;">
+          <div class="small muted" data-i18n="aboutLabel">About me</div>
+          <h2 class="section-title" style="font-size:clamp(28px,4vw,50px);" data-i18n="aboutTitle">Designer, developer, and digital problem solver</h2>
+          <p class="section-text" id="aboutText" style="max-width:none;"></p>
+        </div>
+        <div class="soft-card" style="padding:26px;">
+          <div class="small muted" data-i18n="journeyLabel">Journey</div>
+          <div id="timelineList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="projectsTitle">Selected projects</h2>
+            <p class="section-text" data-i18n="projectsText">A curated collection of web design and development work focused on aesthetics, usability, and conversion.</p>
+          </div>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="linksTitle">Find me online</h2>
+            <p class="section-text" data-i18n="linksText">Connect with me across my professional platforms and social channels.</p>
+          </div>
+        </div>
+        <div class="links-grid" id="linksGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <div class="small muted" data-i18n="contactLabel">Contact</div>
+          <h2 class="section-title" style="font-size:clamp(28px,4vw,48px);" data-i18n="contactTitle">Let's build something exceptional</h2>
+          <p class="section-text" style="max-width:none;" data-i18n="contactText">Use the contact form to send your message. You can later connect it to Formspree, Google Apps Script, or any backend service.</p>
+
+          <form id="contactForm" class="editor-grid">
+            <div class="field-grid">
+              <input class="input" id="contactName" required>
+              <input class="input" id="contactEmail" type="email" required>
+            </div>
+            <input class="input" id="contactSubject" required>
+            <textarea class="textarea" id="contactMessage" required></textarea>
+            <button class="btn primary" type="submit" data-i18n="sendMessage">Send Message</button>
+            <div class="notice small" id="contactStatus">Demo form only.</div>
+          </form>
+        </div>
+
+        <div class="contact-card">
+          <div class="small muted" data-i18n="contactInfoLabel">Quick info</div>
+          <div id="contactInfoList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="dashboardTitle">Professional admin dashboard</h2>
+            <p class="section-text" data-i18n="dashboardText">Edit the site content directly from the browser. Changes are stored in localStorage, which makes this starter perfect for GitHub Pages.</p>
+          </div>
+        </div>
+
+        <div class="dash-shell">
+          <div class="dash-login" id="loginView">
+            <div class="dash-header">
+              <h3 style="margin:0; font-size:28px;" data-i18n="loginTitle">Dashboard login</h3>
+            </div>
+            <div class="editor-grid" style="max-width:520px;">
+              <input class="input" id="adminPassword" type="password" placeholder="Admin password">
+              <button class="btn primary" id="loginBtn" data-i18n="loginBtn">Enter Dashboard</button>
+              <div class="small muted" data-i18n="loginHint">Default password: admin123 — change it after login.</div>
+              <div class="small muted" id="loginStatus"></div>
+            </div>
+          </div>
+
+          <div id="dashboardView" class="hidden">
+            <div class="dash-grid">
+              <aside class="dash-sidebar">
+                <button class="dash-tab active" data-tab="tab-general" data-i18n="tabGeneral">General</button>
+                <button class="dash-tab" data-tab="tab-about" data-i18n="tabAbout">About</button>
+                <button class="dash-tab" data-tab="tab-services" data-i18n="tabServices">Services</button>
+                <button class="dash-tab" data-tab="tab-projects" data-i18n="tabProjects">Projects</button>
+                <button class="dash-tab" data-tab="tab-links" data-i18n="tabLinks">Links</button>
+                <button class="dash-tab" data-tab="tab-contact" data-i18n="tabContact">Contact</button>
+                <button class="dash-tab" data-tab="tab-settings" data-i18n="tabSettings">Settings</button>
+                <button class="btn" id="logoutBtn" data-i18n="logoutBtn">Logout</button>
+              </aside>
+
+              <div class="dash-main">
+                <section class="dash-panel active" id="tab-general">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="generalTitle">General content</h3>
+                    <button class="btn primary" id="saveGeneralBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+
+                  <div class="dash-box">
+                    <h4 data-i18n="identityBox">Identity</h4>
+                    <div class="editor-grid">
+                      <input class="input" id="siteNameInput" placeholder="Site owner name">
+                      <div class="row-2">
+                        <input class="input" id="heroEyebrowEn" placeholder="Hero eyebrow EN">
+                        <input class="input" id="heroEyebrowAr" placeholder="Hero eyebrow AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="heroLine1En" placeholder="Hero line 1 EN">
+                        <input class="input" id="heroLine1Ar" placeholder="Hero line 1 AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="heroLine2En" placeholder="Hero line 2 EN">
+                        <input class="input" id="heroLine2Ar" placeholder="Hero line 2 AR">
+                      </div>
+                      <div class="row-2">
+                        <textarea class="textarea" id="heroTextEn" placeholder="Hero text EN"></textarea>
+                        <textarea class="textarea" id="heroTextAr" placeholder="Hero text AR"></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dash-box">
+                    <h4 data-i18n="statsBox">Statistics</h4>
+                    <div class="editor-grid">
+                      <div class="row-4">
+                        <input class="input" id="stat1Value" placeholder="12+">
+                        <input class="input" id="stat1LabelEn" placeholder="Projects EN">
+                        <input class="input" id="stat1LabelAr" placeholder="Projects AR">
+                        <input class="input" id="stat2Value" placeholder="5+">
+                      </div>
+                      <div class="row-4">
+                        <input class="input" id="stat2LabelEn" placeholder="Clients EN">
+                        <input class="input" id="stat2LabelAr" placeholder="Clients AR">
+                        <input class="input" id="stat3Value" placeholder="2">
+                        <input class="input" id="stat3LabelEn" placeholder="Languages EN">
+                      </div>
+                      <div class="row-4">
+                        <input class="input" id="stat3LabelAr" placeholder="Languages AR">
+                        <input class="input" id="stat4Value" placeholder="100%">
+                        <input class="input" id="stat4LabelEn" placeholder="Passion EN">
+                        <input class="input" id="stat4LabelAr" placeholder="Passion AR">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-about">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="aboutEditorTitle">About editor</h3>
+                    <button class="btn primary" id="saveAboutBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <h4 data-i18n="aboutContentBox">About content</h4>
+                    <div class="row-2">
+                      <textarea class="textarea" id="aboutEn" placeholder="About EN"></textarea>
+                      <textarea class="textarea" id="aboutAr" placeholder="About AR"></textarea>
+                    </div>
+                  </div>
+                  <div class="dash-box">
+                    <h4 data-i18n="journeyBox">Journey items</h4>
+                    <div class="editor-grid">
+                      <div class="row-4">
+                        <input class="input" id="journey1TitleEn" placeholder="Title EN">
+                        <input class="input" id="journey1TitleAr" placeholder="Title AR">
+                        <input class="input" id="journey1TextEn" placeholder="Text EN">
+                        <input class="input" id="journey1TextAr" placeholder="Text AR">
+                      </div>
+                      <div class="row-4">
+                        <input class="input" id="journey2TitleEn" placeholder="Title EN">
+                        <input class="input" id="journey2TitleAr" placeholder="Title AR">
+                        <input class="input" id="journey2TextEn" placeholder="Text EN">
+                        <input class="input" id="journey2TextAr" placeholder="Text AR">
+                      </div>
+                      <div class="row-4">
+                        <input class="input" id="journey3TitleEn" placeholder="Title EN">
+                        <input class="input" id="journey3TitleAr" placeholder="Title AR">
+                        <input class="input" id="journey3TextEn" placeholder="Text EN">
+                        <input class="input" id="journey3TextAr" placeholder="Text AR">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-services">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="servicesEditorTitle">Services editor</h3>
+                    <button class="btn primary" id="saveServicesBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <div class="editor-grid">
+                      <div class="row-3">
+                        <input class="input" id="service1Icon" placeholder="✨">
+                        <input class="input" id="service1TitleEn" placeholder="Title EN">
+                        <input class="input" id="service1TitleAr" placeholder="Title AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="service1TextEn" placeholder="Description EN">
+                        <input class="input" id="service1TextAr" placeholder="Description AR">
+                      </div>
+
+                      <div class="row-3">
+                        <input class="input" id="service2Icon" placeholder="💻">
+                        <input class="input" id="service2TitleEn" placeholder="Title EN">
+                        <input class="input" id="service2TitleAr" placeholder="Title AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="service2TextEn" placeholder="Description EN">
+                        <input class="input" id="service2TextAr" placeholder="Description AR">
+                      </div>
+
+                      <div class="row-3">
+                        <input class="input" id="service3Icon" placeholder="🚀">
+                        <input class="input" id="service3TitleEn" placeholder="Title EN">
+                        <input class="input" id="service3TitleAr" placeholder="Title AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="service3TextEn" placeholder="Description EN">
+                        <input class="input" id="service3TextAr" placeholder="Description AR">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-projects">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="projectsEditorTitle">Projects editor</h3>
+                    <button class="btn primary" id="saveProjectsBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <div class="editor-grid">
+                      <div class="notice small" data-i18n="projectTip">Edit project title, description, demo link, code link, and tags separated by commas.</div>
+
+                      <div class="row-4">
+                        <input class="input" id="project1Emoji" placeholder="🌐">
+                        <input class="input" id="project1TitleEn" placeholder="Project 1 title EN">
+                        <input class="input" id="project1TitleAr" placeholder="Project 1 title AR">
+                        <input class="input" id="project1Tags" placeholder="UI/UX, Responsive, Bilingual">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project1DescEn" placeholder="Project 1 desc EN">
+                        <input class="input" id="project1DescAr" placeholder="Project 1 desc AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project1Demo" placeholder="Demo link">
+                        <input class="input" id="project1Code" placeholder="Code link">
+                      </div>
+
+                      <div class="row-4">
+                        <input class="input" id="project2Emoji" placeholder="🛍️">
+                        <input class="input" id="project2TitleEn" placeholder="Project 2 title EN">
+                        <input class="input" id="project2TitleAr" placeholder="Project 2 title AR">
+                        <input class="input" id="project2Tags" placeholder="Branding, Landing Page, Modern">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project2DescEn" placeholder="Project 2 desc EN">
+                        <input class="input" id="project2DescAr" placeholder="Project 2 desc AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project2Demo" placeholder="Demo link">
+                        <input class="input" id="project2Code" placeholder="Code link">
+                      </div>
+
+                      <div class="row-4">
+                        <input class="input" id="project3Emoji" placeholder="📱">
+                        <input class="input" id="project3TitleEn" placeholder="Project 3 title EN">
+                        <input class="input" id="project3TitleAr" placeholder="Project 3 title AR">
+                        <input class="input" id="project3Tags" placeholder="Showcase, Animation, Clean">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project3DescEn" placeholder="Project 3 desc EN">
+                        <input class="input" id="project3DescAr" placeholder="Project 3 desc AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="project3Demo" placeholder="Demo link">
+                        <input class="input" id="project3Code" placeholder="Code link">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-links">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="linksEditorTitle">Links editor</h3>
+                    <button class="btn primary" id="saveLinksBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <div class="editor-grid">
+                      <div class="row-3">
+                        <input class="input" id="link1Title" placeholder="LinkedIn">
+                        <input class="input" id="link1TextEn" placeholder="Text EN">
+                        <input class="input" id="link1TextAr" placeholder="Text AR">
+                      </div>
+                      <input class="input" id="link1Url" placeholder="https://...">
+
+                      <div class="row-3">
+                        <input class="input" id="link2Title" placeholder="GitHub">
+                        <input class="input" id="link2TextEn" placeholder="Text EN">
+                        <input class="input" id="link2TextAr" placeholder="Text AR">
+                      </div>
+                      <input class="input" id="link2Url" placeholder="https://...">
+
+                      <div class="row-3">
+                        <input class="input" id="link3Title" placeholder="Behance">
+                        <input class="input" id="link3TextEn" placeholder="Text EN">
+                        <input class="input" id="link3TextAr" placeholder="Text AR">
+                      </div>
+                      <input class="input" id="link3Url" placeholder="https://...">
+
+                      <div class="row-3">
+                        <input class="input" id="link4Title" placeholder="Instagram">
+                        <input class="input" id="link4TextEn" placeholder="Text EN">
+                        <input class="input" id="link4TextAr" placeholder="Text AR">
+                      </div>
+                      <input class="input" id="link4Url" placeholder="https://...">
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-contact">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="contactEditorTitle">Contact editor</h3>
+                    <button class="btn primary" id="saveContactBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <div class="editor-grid">
+                      <input class="input" id="contactInfoEmail" placeholder="Your email">
+                      <div class="row-2">
+                        <input class="input" id="contactLocationEn" placeholder="Location EN">
+                        <input class="input" id="contactLocationAr" placeholder="Location AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="contactAvailabilityEn" placeholder="Availability EN">
+                        <input class="input" id="contactAvailabilityAr" placeholder="Availability AR">
+                      </div>
+                      <div class="row-2">
+                        <input class="input" id="contactResponseEn" placeholder="Response time EN">
+                        <input class="input" id="contactResponseAr" placeholder="Response time AR">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="dash-panel" id="tab-settings">
+                  <div class="dash-header">
+                    <h3 style="margin:0;font-size:26px;" data-i18n="settingsEditorTitle">Settings</h3>
+                    <button class="btn primary" id="saveSettingsBtn" data-i18n="saveChanges">Save Changes</button>
+                  </div>
+                  <div class="dash-box">
+                    <h4 data-i18n="securityBox">Security</h4>
+                    <div class="editor-grid">
+                      <input class="input" id="newPasswordInput" placeholder="New admin password">
+                      <div class="notice small" data-i18n="securityHint">This dashboard is front-end only. For real protection, connect a backend or CMS later.</div>
+                    </div>
+                  </div>
+                  <div class="dash-box">
+                    <h4 data-i18n="deployBox">GitHub Pages note</h4>
+                    <div class="notice small" data-i18n="deployHint">This site works as a static starter. Dashboard data is saved per browser using localStorage, so content edits are not synced between devices until you connect a real backend.</div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong id="footerBrand">Ahmed Emad Younes</strong>
+        <div class="small muted" data-i18n="footerText">Premium portfolio for web design and development.</div>
+      </div>
+      <div class="small muted">© <span id="year"></span> <span id="footerBrand2">Ahmed Emad Younes</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const defaults = {
+      theme: 'dark',
+      lang: 'en',
+      adminPassword: 'admin123',
+      siteName: 'Ahmed Emad Younes',
+      heroEyebrow: {
+        en: 'Premium portfolio for web design and development',
+        ar: 'بورتفوليو احترافي لتصميم وبرمجة المواقع'
+      },
+      heroLine1: {
+        en: 'I design and build',
+        ar: 'أصمم وأطوّر'
+      },
+      heroLine2: {
+        en: 'modern websites',
+        ar: 'مواقع عصرية احترافية'
+      },
+      heroText: {
+        en: "I'm Ahmed Emad Younes, a web designer and developer creating premium digital experiences with clean design, smooth interactions, and strong visual identity.",
+        ar: 'أنا أحمد عماد يونس، مصمم ومطور مواقع أقدّم تجارب رقمية احترافية تجمع بين الجمال البصري وسهولة الاستخدام واللمسة الحديثة.'
+      },
+      about: {
+        en: 'I help brands, personal businesses, and creative projects stand out online through premium website design and polished front-end development. My goal is to build websites that look elegant, feel fast, and communicate value clearly.',
+        ar: 'أساعد العلامات التجارية والأعمال الشخصية والمشاريع الإبداعية على الظهور بشكل احترافي عبر تصميم مواقع راقية وتطوير واجهات حديثة. هدفي هو بناء مواقع تبدو أنيقة وسريعة وتوصل القيمة بوضوح.'
+      },
+      stats: [
+        { value: '12+', label: { en: 'Projects', ar: 'مشروع' } },
+        { value: '5+', label: { en: 'Clients', ar: 'عميل' } },
+        { value: '2', label: { en: 'Languages', ar: 'لغتان' } },
+        { value: '100%', label: { en: 'Passion', ar: 'شغف' } }
+      ],
+      services: [
+        {
+          icon: '✨',
+          title: { en: 'Premium UI Design', ar: 'تصميم واجهات احترافي' },
+          text: { en: 'Clean, elegant, and visually strong interfaces for modern brands.', ar: 'واجهات نظيفة وأنيقة وقوية بصريًا للعلامات الحديثة.' }
+        },
+        {
+          icon: '💻',
+          title: { en: 'Front-End Development', ar: 'تطوير الواجهات' },
+          text: { en: 'Responsive websites built with smooth structure and strong user experience.', ar: 'مواقع متجاوبة مبنية بشكل منظم وتجربة استخدام قوية.' }
+        },
+        {
+          icon: '🚀',
+          title: { en: 'Portfolio & Landing Pages', ar: 'بورتفوليو وصفحات هبوط' },
+          text: { en: 'Personal brands and business pages designed to impress and convert.', ar: 'مواقع شخصية وصفحات أعمال مصممة لتبهر وتحقق نتائج.' }
+        }
+      ],
+      journey: [
+        {
+          title: { en: 'Strong visual direction', ar: 'رؤية بصرية قوية' },
+          text: { en: 'I focus on layouts, spacing, colors, and typography that feel premium and modern.', ar: 'أركز على التخطيط والمسافات والألوان والخطوط لتقديم إحساس احترافي وحديث.' }
+        },
+        {
+          title: { en: 'Modern web execution', ar: 'تنفيذ ويب حديث' },
+          text: { en: 'I translate design ideas into responsive and polished interfaces that work smoothly.', ar: 'أحوّل الأفكار التصميمية إلى واجهات متجاوبة واحترافية تعمل بسلاسة.' }
+        },
+        {
+          title: { en: 'Client-focused delivery', ar: 'تسليم يركز على العميل' },
+          text: { en: 'Each project is shaped to present the brand clearly and leave a strong impression.', ar: 'كل مشروع يُبنى ليعرض الهوية بوضوح ويترك انطباعًا قويًا.' }
+        }
+      ],
+      projects: [
+        {
+          emoji: '🌐',
+          title: { en: 'Personal Portfolio', ar: 'بورتفوليو شخصي' },
+          desc: { en: 'A premium personal portfolio with dark mode, bilingual support, and smooth presentation.', ar: 'موقع شخصي احترافي مع وضع ليلي ودعم لغتين وعرض أنيق.' },
+          tags: ['UI/UX', 'Responsive', 'Bilingual'],
+          demo: '#',
+          code: '#'
+        },
+        {
+          emoji: '🛍️',
+          title: { en: 'Brand Landing Page', ar: 'صفحة هبوط لعلامة تجارية' },
+          desc: { en: 'A polished landing page focused on visual quality, clarity, and strong call-to-action.', ar: 'صفحة هبوط راقية تركز على الجودة البصرية والوضوح والدعوة لاتخاذ إجراء.' },
+          tags: ['Branding', 'Landing Page', 'Modern'],
+          demo: '#',
+          code: '#'
+        },
+        {
+          emoji: '📱',
+          title: { en: 'Creative Showcase', ar: 'عرض إبداعي' },
+          desc: { en: 'A stylish showcase website for digital work, products, or creative services.', ar: 'موقع عرض أنيق للأعمال الرقمية أو المنتجات أو الخدمات الإبداعية.' },
+          tags: ['Showcase', 'Animation', 'Clean'],
+          demo: '#',
+          code: '#'
+        }
+      ],
+      links: [
+        { title: 'LinkedIn', text: { en: 'Professional profile', ar: 'الحساب المهني' }, url: '#' },
+        { title: 'GitHub', text: { en: 'Code and repositories', ar: 'الأكواد والمستودعات' }, url: '#' },
+        { title: 'Behance', text: { en: 'Creative work', ar: 'الأعمال الإبداعية' }, url: '#' },
+        { title: 'Instagram', text: { en: 'Social presence', ar: 'الحضور الاجتماعي' }, url: '#' }
+      ],
+      contactInfo: {
+        email: 'your@email.com',
+        location: { en: 'Turkey', ar: 'تركيا' },
+        availability: { en: 'Available for freelance projects', ar: 'متاح لمشاريع العمل الحر' },
+        response: { en: 'Usually replies within 24 hours', ar: 'الرد غالبًا خلال 24 ساعة' }
+      }
+    };
+
+    const ui = {
+      en: {
+        navHome:'Home', navAbout:'About', navServices:'Services', navProjects:'Projects', navContact:'Contact', navDashboard:'Dashboard',
+        heroBtn1:'View Projects', heroBtn2:"Let's Work Together",
+        previewLabel:'Featured Preview', previewTitle:'Elegant interface, premium details', previewText:'A polished personal brand presence with bilingual content, day and night mode, editable sections, and a built-in admin dashboard.',
+        pillFast:'Fast static deployment', pillEditable:'Editable dashboard',
+        servicesTitle:'What I do', servicesText:'I create stylish, responsive, and user-focused websites that blend visual quality with practical performance.',
+        aboutLabel:'About me', aboutTitle:'Designer, developer, and digital problem solver', journeyLabel:'Journey',
+        projectsTitle:'Selected projects', projectsText:'A curated collection of web design and development work focused on aesthetics, usability, and conversion.',
+        linksTitle:'Find me online', linksText:'Connect with me across my professional platforms and social channels.',
+        contactLabel:'Contact', contactTitle:"Let's build something exceptional", contactText:'Use the contact form to send your message. You can later connect it to Formspree, Google Apps Script, or any backend service.', contactInfoLabel:'Quick info',
+        dashboardTitle:'Professional admin dashboard', dashboardText:'Edit the site content directly from the browser. Changes are stored in localStorage, which makes this starter perfect for GitHub Pages.',
+        loginTitle:'Dashboard login', loginBtn:'Enter Dashboard', loginHint:'Default password: admin123 — change it after login.',
+        tabGeneral:'General', tabAbout:'About', tabServices:'Services', tabProjects:'Projects', tabLinks:'Links', tabContact:'Contact', tabSettings:'Settings', logoutBtn:'Logout',
+        generalTitle:'General content', aboutEditorTitle:'About editor', servicesEditorTitle:'Services editor', projectsEditorTitle:'Projects editor', linksEditorTitle:'Links editor', contactEditorTitle:'Contact editor', settingsEditorTitle:'Settings',
+        saveChanges:'Save Changes', identityBox:'Identity', statsBox:'Statistics', aboutContentBox:'About content', journeyBox:'Journey items', securityBox:'Security',
+        securityHint:'This dashboard is front-end only. For real protection, connect a backend or CMS later.',
+        deployBox:'GitHub Pages note', deployHint:'This site works as a static starter. Dashboard data is saved per browser using localStorage, so content edits are not synced between devices until you connect a real backend.',
+        projectTip:'Edit project title, description, demo link, code link, and tags separated by commas.',
+        sendMessage:'Send Message',
+        formName:'Your name', formEmail:'Your email', formSubject:'Subject', formMessage:'Your message',
+        footerText:'Premium portfolio for web design and development.',
+        contactEmailTitle:'Email', contactLocationTitle:'Location', contactAvailabilityTitle:'Availability', contactResponseTitle:'Response time',
+        demoContactMsg:'Message captured in demo mode. Connect this form to a real backend to receive actual emails.',
+        wrongPass:'Incorrect password.',
+        dashboardReady:'Dashboard unlocked.',
+        saved:'Changes saved successfully.'
+      },
+      ar: {
+        navHome:'الرئيسية', navAbout:'من أنا', navServices:'الخدمات', navProjects:'المشاريع', navContact:'تواصل', navDashboard:'لوحة التحكم',
+        heroBtn1:'عرض المشاريع', heroBtn2:'لنبدأ العمل معًا',
+        previewLabel:'معاينة مميزة', previewTitle:'واجهة أنيقة وتفاصيل احترافية', previewText:'حضور رقمي شخصي راقٍ مع دعم لغتين، ووضع نهاري وليلي، وأقسام قابلة للتعديل، ولوحة تحكم مدمجة.',
+        pillFast:'نشر سريع وثابت', pillEditable:'لوحة قابلة للتعديل',
+        servicesTitle:'ماذا أقدم', servicesText:'أصمم مواقع أنيقة ومتجاوبة تركز على المستخدم وتجمع بين الجودة البصرية والأداء العملي.',
+        aboutLabel:'نبذة عني', aboutTitle:'مصمم، مطور، وصانع حلول رقمية', journeyLabel:'المسيرة',
+        projectsTitle:'مشاريع مختارة', projectsText:'مجموعة منتقاة من أعمال تصميم وبرمجة المواقع تركّز على الجمال وسهولة الاستخدام والتأثير.',
+        linksTitle:'حساباتي وروابطي', linksText:'يمكنك الوصول إليّ عبر منصاتي المهنية والاجتماعية.',
+        contactLabel:'تواصل', contactTitle:'لنصنع شيئًا استثنائيًا', contactText:'استخدم نموذج التواصل لإرسال رسالتك. ويمكن لاحقًا ربطه بـ Formspree أو Google Apps Script أو أي باك إند.', contactInfoLabel:'معلومات سريعة',
+        dashboardTitle:'لوحة تحكم احترافية', dashboardText:'عدّل محتوى الموقع مباشرة من المتصفح. يتم حفظ التغييرات في localStorage، وهذا يجعل هذا القالب مناسبًا جدًا للبداية على GitHub Pages.',
+        loginTitle:'تسجيل دخول لوحة التحكم', loginBtn:'دخول اللوحة', loginHint:'كلمة المرور الافتراضية: admin123 — غيّرها بعد الدخول.',
+        tabGeneral:'عام', tabAbout:'من أنا', tabServices:'الخدمات', tabProjects:'المشاريع', tabLinks:'الروابط', tabContact:'التواصل', tabSettings:'الإعدادات', logoutBtn:'تسجيل الخروج',
+        generalTitle:'المحتوى العام', aboutEditorTitle:'تعديل نبذة عني', servicesEditorTitle:'تعديل الخدمات', projectsEditorTitle:'تعديل المشاريع', linksEditorTitle:'تعديل الروابط', contactEditorTitle:'تعديل التواصل', settingsEditorTitle:'الإعدادات',
+        saveChanges:'حفظ التغييرات', identityBox:'الهوية', statsBox:'الإحصائيات', aboutContentBox:'محتوى النبذة', journeyBox:'عناصر المسيرة', securityBox:'الأمان',
+        securityHint:'هذه اللوحة أمامية فقط. للحماية الحقيقية اربطها لاحقًا بباك إند أو CMS.',
+        deployBox:'ملاحظة GitHub Pages', deployHint:'الموقع يعمل كبداية ثابتة. بيانات لوحة التحكم تُحفظ لكل متصفح عبر localStorage، لذلك التعديلات لا تنتقل بين الأجهزة إلا بعد ربط باك إند حقيقي.',
+        projectTip:'عدّل عنوان المشروع والوصف وروابط العرض والكود والتاجات، وافصل بين التاجات بفواصل.',
+        sendMessage:'إرسال الرسالة',
+        formName:'الاسم', formEmail:'البريد الإلكتروني', formSubject:'الموضوع', formMessage:'الرسالة',
+        footerText:'بورتفوليو احترافي لتصميم وبرمجة المواقع.',
+        contactEmailTitle:'البريد الإلكتروني', contactLocationTitle:'الموقع', contactAvailabilityTitle:'التوفر', contactResponseTitle:'مدة الرد',
+        demoContactMsg:'تم حفظ الرسالة في الوضع التجريبي. اربط النموذج بباك إند حقيقي لاستقبال الرسائل الفعلية.',
+        wrongPass:'كلمة المرور غير صحيحة.',
+        dashboardReady:'تم فتح لوحة التحكم.',
+        saved:'تم حفظ التغييرات بنجاح.'
+      }
+    };
+
+    function clone(v){ return JSON.parse(JSON.stringify(v)); }
+    function loadState(){
+      try{
+        const saved = JSON.parse(localStorage.getItem('ahmedPortfolioData'));
+        return saved ? saved : clone(defaults);
+      }catch(e){ return clone(defaults); }
+    }
+    function saveState(){ localStorage.setItem('ahmedPortfolioData', JSON.stringify(state)); }
+    let state = loadState();
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function currentLang(){ return state.lang === 'ar' ? 'ar' : 'en'; }
+    function setText(id, value){ const el = document.getElementById(id); if(el) el.textContent = value; }
+
+    function applyTheme(){
+      document.body.classList.toggle('dark', state.theme === 'dark');
+      $('#themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', state.theme === 'dark' ? '#0c1222' : '#f6f7fb');
+    }
+
+    function applyLanguage(){
+      const lang = currentLang();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      $$('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(ui[lang][key]) el.textContent = ui[lang][key];
+      });
+
+      setText('brandName', state.siteName);
+      setText('footerBrand', state.siteName);
+      setText('footerBrand2', state.siteName);
+
+      setText('heroEyebrowText', state.heroEyebrow[lang]);
+      setText('heroLine1Text', state.heroLine1[lang]);
+      setText('heroLine2Text', state.heroLine2[lang]);
+      setText('heroTextText', state.heroText[lang]);
+      document.title = `${state.siteName} | ${lang === 'ar' ? 'مصمم ومطور مواقع' : 'Web Designer & Developer'}`;
+
+      $('#contactName').placeholder = ui[lang].formName;
+      $('#contactEmail').placeholder = ui[lang].formEmail;
+      $('#contactSubject').placeholder = ui[lang].formSubject;
+      $('#contactMessage').placeholder = ui[lang].formMessage;
+      $('#contactStatus').textContent = ui[lang].demoContactMsg;
+    }
+
+    function renderStats(){
+      $('#statsGrid').innerHTML = state.stats.map(item => `
+        <div class="stat">
+          <strong>${item.value}</strong>
+          <span class="muted">${item.label[currentLang()]}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderServices(){
+      $('#servicesGrid').innerHTML = state.services.map(item => `
+        <article class="service-card">
+          <div class="service-icon">${item.icon}</div>
+          <h3>${item.title[currentLang()]}</h3>
+          <p>${item.text[currentLang()]}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderAbout(){
+      $('#aboutText').textContent = state.about[currentLang()];
+      $('#timelineList').innerHTML = state.journey.map(item => `
+        <div class="timeline-item">
+          <strong>${item.title[currentLang()]}</strong>
+          <p>${item.text[currentLang()]}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderProjects(){
+      $('#projectsGrid').innerHTML = state.projects.map(item => `
+        <article class="project-card">
+          <div class="project-image">${item.emoji}</div>
+          <div class="project-body">
+            <h3>${item.title[currentLang()]}</h3>
+            <p>${item.desc[currentLang()]}</p>
+            <div class="project-tags" style="margin:14px 0 18px;">
+              ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+            <div class="project-links">
+              <a class="btn primary small" target="_blank" href="${item.demo || '#'}">${currentLang()==='ar' ? 'عرض المشروع' : 'Live Demo'}</a>
+              <a class="btn small" target="_blank" href="${item.code || '#'}">${currentLang()==='ar' ? 'الكود' : 'Code'}</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderLinks(){
+      $('#linksGrid').innerHTML = state.links.map(item => `
+        <a class="link-card" target="_blank" href="${item.url || '#'}">
+          <h3>${item.title}</h3>
+          <p>${item.text[currentLang()]}</p>
+          <div class="link-arrow">${currentLang()==='ar' ? 'اذهب للرابط ↗' : 'Open link ↗'}</div>
+        </a>
+      `).join('');
+    }
+
+    function renderContactInfo(){
+      const lang = currentLang();
+      $('#contactInfoList').innerHTML = `
+        <div class="timeline-item"><strong>${ui[lang].contactEmailTitle}</strong><p>${state.contactInfo.email}</p></div>
+        <div class="timeline-item"><strong>${ui[lang].contactLocationTitle}</strong><p>${state.contactInfo.location[lang]}</p></div>
+        <div class="timeline-item"><strong>${ui[lang].contactAvailabilityTitle}</strong><p>${state.contactInfo.availability[lang]}</p></div>
+        <div class="timeline-item"><strong>${ui[lang].contactResponseTitle}</strong><p>${state.contactInfo.response[lang]}</p></div>
+      `;
+    }
+
+    function renderAll(){
+      applyTheme();
+      applyLanguage();
+      renderStats();
+      renderServices();
+      renderAbout();
+      renderProjects();
+      renderLinks();
+      renderContactInfo();
+      fillDashboard();
+    }
+
+    function fillDashboard(){
+      $('#siteNameInput').value = state.siteName;
+
+      $('#heroEyebrowEn').value = state.heroEyebrow.en; $('#heroEyebrowAr').value = state.heroEyebrow.ar;
+      $('#heroLine1En').value = state.heroLine1.en; $('#heroLine1Ar').value = state.heroLine1.ar;
+      $('#heroLine2En').value = state.heroLine2.en; $('#heroLine2Ar').value = state.heroLine2.ar;
+      $('#heroTextEn').value = state.heroText.en; $('#heroTextAr').value = state.heroText.ar;
+
+      $('#stat1Value').value = state.stats[0].value; $('#stat1LabelEn').value = state.stats[0].label.en; $('#stat1LabelAr').value = state.stats[0].label.ar;
+      $('#stat2Value').value = state.stats[1].value; $('#stat2LabelEn').value = state.stats[1].label.en; $('#stat2LabelAr').value = state.stats[1].label.ar;
+      $('#stat3Value').value = state.stats[2].value; $('#stat3LabelEn').value = state.stats[2].label.en; $('#stat3LabelAr').value = state.stats[2].label.ar;
+      $('#stat4Value').value = state.stats[3].value; $('#stat4LabelEn').value = state.stats[3].label.en; $('#stat4LabelAr').value = state.stats[3].label.ar;
+
+      $('#aboutEn').value = state.about.en; $('#aboutAr').value = state.about.ar;
+      ['1','2','3'].forEach((i, idx) => {
+        $('#journey'+i+'TitleEn').value = state.journey[idx].title.en;
+        $('#journey'+i+'TitleAr').value = state.journey[idx].title.ar;
+        $('#journey'+i+'TextEn').value = state.journey[idx].text.en;
+        $('#journey'+i+'TextAr').value = state.journey[idx].text.ar;
+      });
+
+      ['1','2','3'].forEach((i, idx) => {
+        $('#service'+i+'Icon').value = state.services[idx].icon;
+        $('#service'+i+'TitleEn').value = state.services[idx].title.en;
+        $('#service'+i+'TitleAr').value = state.services[idx].title.ar;
+        $('#service'+i+'TextEn').value = state.services[idx].text.en;
+        $('#service'+i+'TextAr').value = state.services[idx].text.ar;
+      });
+
+      ['1','2','3'].forEach((i, idx) => {
+        const p = state.projects[idx];
+        $('#project'+i+'Emoji').value = p.emoji;
+        $('#project'+i+'TitleEn').value = p.title.en;
+        $('#project'+i+'TitleAr').value = p.title.ar;
+        $('#project'+i+'DescEn').value = p.desc.en;
+        $('#project'+i+'DescAr').value = p.desc.ar;
+        $('#project'+i+'Tags').value = p.tags.join(', ');
+        $('#project'+i+'Demo').value = p.demo;
+        $('#project'+i+'Code').value = p.code;
+      });
+
+      ['1','2','3','4'].forEach((i, idx) => {
+        const l = state.links[idx];
+        $('#link'+i+'Title').value = l.title;
+        $('#link'+i+'TextEn').value = l.text.en;
+        $('#link'+i+'TextAr').value = l.text.ar;
+        $('#link'+i+'Url').value = l.url;
+      });
+
+      $('#contactInfoEmail').value = state.contactInfo.email;
+      $('#contactLocationEn').value = state.contactInfo.location.en; $('#contactLocationAr').value = state.contactInfo.location.ar;
+      $('#contactAvailabilityEn').value = state.contactInfo.availability.en; $('#contactAvailabilityAr').value = state.contactInfo.availability.ar;
+      $('#contactResponseEn').value = state.contactInfo.response.en; $('#contactResponseAr').value = state.contactInfo.response.ar;
+      $('#newPasswordInput').value = '';
+    }
+
+    function toast(msg){
+      const el = $('#loginStatus');
+      el.textContent = msg;
+      $('#contactStatus').textContent = msg;
+      setTimeout(() => {
+        if($('#loginStatus').textContent === msg) $('#loginStatus').textContent = '';
+        if($('#contactStatus').textContent === msg) $('#contactStatus').textContent = ui[currentLang()].demoContactMsg;
+      }, 2500);
+    }
+
+    function saveGeneral(){
+      state.siteName = $('#siteNameInput').value.trim() || defaults.siteName;
+      state.heroEyebrow.en = $('#heroEyebrowEn').value.trim() || defaults.heroEyebrow.en;
+      state.heroEyebrow.ar = $('#heroEyebrowAr').value.trim() || defaults.heroEyebrow.ar;
+      state.heroLine1.en = $('#heroLine1En').value.trim() || defaults.heroLine1.en;
+      state.heroLine1.ar = $('#heroLine1Ar').value.trim() || defaults.heroLine1.ar;
+      state.heroLine2.en = $('#heroLine2En').value.trim() || defaults.heroLine2.en;
+      state.heroLine2.ar = $('#heroLine2Ar').value.trim() || defaults.heroLine2.ar;
+      state.heroText.en = $('#heroTextEn').value.trim() || defaults.heroText.en;
+      state.heroText.ar = $('#heroTextAr').value.trim() || defaults.heroText.ar;
+      state.stats = [
+        { value: $('#stat1Value').value.trim() || defaults.stats[0].value, label: { en: $('#stat1LabelEn').value.trim() || defaults.stats[0].label.en, ar: $('#stat1LabelAr').value.trim() || defaults.stats[0].label.ar } },
+        { value: $('#stat2Value').value.trim() || defaults.stats[1].value, label: { en: $('#stat2LabelEn').value.trim() || defaults.stats[1].label.en, ar: $('#stat2LabelAr').value.trim() || defaults.stats[1].label.ar } },
+        { value: $('#stat3Value').value.trim() || defaults.stats[2].value, label: { en: $('#stat3LabelEn').value.trim() || defaults.stats[2].label.en, ar: $('#stat3LabelAr').value.trim() || defaults.stats[2].label.ar } },
+        { value: $('#stat4Value').value.trim() || defaults.stats[3].value, label: { en: $('#stat4LabelEn').value.trim() || defaults.stats[3].label.en, ar: $('#stat4LabelAr').value.trim() || defaults.stats[3].label.ar } },
+      ];
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function saveAbout(){
+      state.about.en = $('#aboutEn').value.trim() || defaults.about.en;
+      state.about.ar = $('#aboutAr').value.trim() || defaults.about.ar;
+      state.journey = [1,2,3].map((n, idx) => ({
+        title: {
+          en: $('#journey'+n+'TitleEn').value.trim() || defaults.journey[idx].title.en,
+          ar: $('#journey'+n+'TitleAr').value.trim() || defaults.journey[idx].title.ar,
+        },
+        text: {
+          en: $('#journey'+n+'TextEn').value.trim() || defaults.journey[idx].text.en,
+          ar: $('#journey'+n+'TextAr').value.trim() || defaults.journey[idx].text.ar,
+        }
+      }));
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function saveServices(){
+      state.services = [1,2,3].map((n, idx) => ({
+        icon: $('#service'+n+'Icon').value.trim() || defaults.services[idx].icon,
+        title: {
+          en: $('#service'+n+'TitleEn').value.trim() || defaults.services[idx].title.en,
+          ar: $('#service'+n+'TitleAr').value.trim() || defaults.services[idx].title.ar
+        },
+        text: {
+          en: $('#service'+n+'TextEn').value.trim() || defaults.services[idx].text.en,
+          ar: $('#service'+n+'TextAr').value.trim() || defaults.services[idx].text.ar
+        }
+      }));
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function parseTags(value, fallback){
+      const arr = value.split(',').map(v => v.trim()).filter(Boolean);
+      return arr.length ? arr : fallback;
+    }
+
+    function saveProjects(){
+      state.projects = [1,2,3].map((n, idx) => ({
+        emoji: $('#project'+n+'Emoji').value.trim() || defaults.projects[idx].emoji,
+        title: {
+          en: $('#project'+n+'TitleEn').value.trim() || defaults.projects[idx].title.en,
+          ar: $('#project'+n+'TitleAr').value.trim() || defaults.projects[idx].title.ar
+        },
+        desc: {
+          en: $('#project'+n+'DescEn').value.trim() || defaults.projects[idx].desc.en,
+          ar: $('#project'+n+'DescAr').value.trim() || defaults.projects[idx].desc.ar
+        },
+        tags: parseTags($('#project'+n+'Tags').value, defaults.projects[idx].tags),
+        demo: $('#project'+n+'Demo').value.trim() || '#',
+        code: $('#project'+n+'Code').value.trim() || '#'
+      }));
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function saveLinks(){
+      state.links = [1,2,3,4].map((n, idx) => ({
+        title: $('#link'+n+'Title').value.trim() || defaults.links[idx].title,
+        text: {
+          en: $('#link'+n+'TextEn').value.trim() || defaults.links[idx].text.en,
+          ar: $('#link'+n+'TextAr').value.trim() || defaults.links[idx].text.ar
+        },
+        url: $('#link'+n+'Url').value.trim() || '#'
+      }));
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function saveContact(){
+      state.contactInfo.email = $('#contactInfoEmail').value.trim() || defaults.contactInfo.email;
+      state.contactInfo.location.en = $('#contactLocationEn').value.trim() || defaults.contactInfo.location.en;
+      state.contactInfo.location.ar = $('#contactLocationAr').value.trim() || defaults.contactInfo.location.ar;
+      state.contactInfo.availability.en = $('#contactAvailabilityEn').value.trim() || defaults.contactInfo.availability.en;
+      state.contactInfo.availability.ar = $('#contactAvailabilityAr').value.trim() || defaults.contactInfo.availability.ar;
+      state.contactInfo.response.en = $('#contactResponseEn').value.trim() || defaults.contactInfo.response.en;
+      state.contactInfo.response.ar = $('#contactResponseAr').value.trim() || defaults.contactInfo.response.ar;
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function saveSettings(){
+      const newPass = $('#newPasswordInput').value.trim();
+      if(newPass) state.adminPassword = newPass;
+      saveState(); renderAll(); toast(ui[currentLang()].saved);
+    }
+
+    function setupTabs(){
+      $$('.dash-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('.dash-tab').forEach(b => b.classList.remove('active'));
+          $$('.dash-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+    }
+
+    function setupEvents(){
+      $('#themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState(); renderAll();
+      });
+
+      $('#langToggle').addEventListener('click', () => {
+        state.lang = currentLang() === 'en' ? 'ar' : 'en';
+        saveState(); renderAll();
+      });
+
+      $('#contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        $('#contactStatus').textContent = ui[currentLang()].demoContactMsg;
+        e.target.reset();
+      });
+
+      $('#loginBtn').addEventListener('click', () => {
+        if($('#adminPassword').value === state.adminPassword){
+          $('#loginView').classList.add('hidden');
+          $('#dashboardView').classList.remove('hidden');
+          $('#loginStatus').textContent = ui[currentLang()].dashboardReady;
+          $('#adminPassword').value = '';
+        } else {
+          $('#loginStatus').textContent = ui[currentLang()].wrongPass;
+        }
+      });
+
+      $('#logoutBtn').addEventListener('click', () => {
+        $('#dashboardView').classList.add('hidden');
+        $('#loginView').classList.remove('hidden');
+        $('#loginStatus').textContent = '';
+        location.hash = '#home';
+      });
+
+      $('#saveGeneralBtn').addEventListener('click', saveGeneral);
+      $('#saveAboutBtn').addEventListener('click', saveAbout);
+      $('#saveServicesBtn').addEventListener('click', saveServices);
+      $('#saveProjectsBtn').addEventListener('click', saveProjects);
+      $('#saveLinksBtn').addEventListener('click', saveLinks);
+      $('#saveContactBtn').addEventListener('click', saveContact);
+      $('#saveSettingsBtn').addEventListener('click', saveSettings);
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    setupTabs();
+    setupEvents();
+    renderAll();
+  </script>
+</body>
+</html>
